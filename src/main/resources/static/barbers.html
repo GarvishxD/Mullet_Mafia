@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Barbers - MulletMafia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">MulletMafia</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <h2 style="text-align: center; margin: 2rem 0;">Choose Your Barber</h2>
+    <div id="barbersList" class="grid">
+        <!-- Barbers will be loaded here -->
+    </div>
+</main>
+
+<script>
+    async function loadBarbers() {
+        try {
+            const response = await fetch('/api/barbers');
+            const barbers = await response.json();
+
+            const barbersListDiv = document.getElementById('barbersList');
+            barbersListDiv.innerHTML = barbers.map(barber => `
+                <div class="card">
+                    <h3>${barber.name}</h3>
+                    <p>Professional barber with years of experience</p>
+                    <button class="btn" onclick="viewServices(${barber.id}, '${barber.name}')">
+                        View Services
+                    </button>
+                </div>
+            `).join('');
+
+        } catch (error) {
+            console.error('Error loading barbers:', error);
+            document.getElementById('barbersList').innerHTML =
+                '<div class="message error">Failed to load barbers. Please try again.</div>';
+        }
+    }
+
+    function viewServices(barberId, barberName) {
+        window.location.href = `services.html?barberId=${barberId}&barberName=${encodeURIComponent(barberName)}`;
+    }
+
+    // Load barbers when page loads
+    loadBarbers();
+</script>
+</body>
+</html>

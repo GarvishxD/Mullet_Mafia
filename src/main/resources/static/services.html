@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Mullet Mafia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">Mullet Mafia</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="barbers.html">Back to Barbers</a>
+                <a href="login.html">Login</a>
+
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <h2 id="pageTitle" style="text-align: center; margin: 2rem 0;">Services</h2>
+    <div id="servicesList" class="grid">
+        <!-- Services will be loaded here -->
+    </div>
+</main>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const barberId = urlParams.get('barberId');
+    const barberName = urlParams.get('barberName');
+
+    if (barberName) {
+        document.getElementById('pageTitle').textContent = `Services by ${barberName}`;
+    }
+
+    async function loadServices() {
+        if (!barberId) {
+            document.getElementById('servicesList').innerHTML =
+                '<div class="message error">No barber selected. Please go back and select a barber.</div>';
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/services/barber/${barberId}`);
+            const services = await response.json();
+
+            const servicesListDiv = document.getElementById('servicesList');
+            servicesListDiv.innerHTML = services.map(service => `
+                <div class="card">
+                    <div class="service-item">
+                        <div>
+                            <h3>${service.name}</h3>
+                            <p>Professional ${service.name.toLowerCase()} service</p>
+                        </div>
+                        <div class="price">₹${service.price}</div>
+                    </div>
+                    <button class="btn" onclick="bookService(${service.id}, '${service.name}', ${service.price})">
+                        Book Now
+                    </button>
+                </div>
+            `).join('');
+
+        } catch (error) {
+            console.error('Error loading services:', error);
+            document.getElementById('servicesList').innerHTML =
+                '<div class="message error">Failed to load services. Please try again.</div>';
+        }
+    }
+
+    function bookService(serviceId, serviceName, price) {
+        window.location.href = `booking.html?serviceId=${serviceId}&serviceName=${encodeURIComponent(serviceName)}&barberName=${encodeURIComponent(barberName)}&price=${price}`;
+    }
+
+    // Load services when page loads
+    loadServices();
+</script>
+</body>
+</html>

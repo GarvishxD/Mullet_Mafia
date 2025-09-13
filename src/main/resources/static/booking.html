@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment -Mullet Mafia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">Mullet Mafia</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="barbers.html">Back to Barbers</a>
+                <a href="login.html">Login</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="form-container">
+        <h2 id="bookingTitle" style="text-align: center; margin-bottom: 2rem;">Book Appointment</h2>
+        <div id="serviceDetails" class="card" style="margin-bottom: 1rem;">
+            <!-- Service details will be loaded here -->
+        </div>
+        <div id="message"></div>
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="appointmentDate">Date:</label>
+                <input type="date" id="appointmentDate" name="appointmentDate" required>
+            </div>
+            <div class="form-group">
+                <label for="appointmentTime">Time:</label>
+                <input type="time" id="appointmentTime" name="appointmentTime" required>
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes (optional):</label>
+                <textarea id="notes" name="notes" placeholder="Any special requests or notes..."></textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit" class="btn" style="width: 100%;">Book Appointment</button>
+            </div>
+        </form>
+        <p style="text-align: center; margin-top: 1rem; color: #666;">
+            Please <a href="login.html">login</a> to book an appointment
+        </p>
+    </div>
+</main>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceId = urlParams.get('serviceId');
+    const serviceName = urlParams.get('serviceName');
+    const barberName = urlParams.get('barberName');
+    const price = urlParams.get('price');
+
+    // Update page content with service details
+    if (serviceName && barberName && price) {
+        document.getElementById('bookingTitle').textContent = `Book ${serviceName}`;
+        document.getElementById('serviceDetails').innerHTML = `
+            <h3>${serviceName} with ${barberName}</h3>
+            <p class="price">₹${price}</p>
+        `;
+    }
+
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T');
+    document.getElementById('appointmentDate').setAttribute('min', today);
+
+    document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const token = localStorage.getItem('jwtToken');
+        if (!token) {
+            document.getElementById('message').innerHTML =
+                '<div class="message error">Please <a href="login.html">login</a> first to book an appointment.</div>';
+            return;
+        }
+
+        const date = document.getElementById('appointmentDate').value;
+        const time = document.getElementById('appointmentTime').value;
+        const notes = document.getElementById('notes').value;
+        const dateTime = date + 'T' + time + ':00';
+
+        try {
+            const response = await fetch('/api/appointments', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    serviceItemId: parseInt(serviceId),
+                    dateTime: dateTime,
+                    notes: notes
+                })
+            });
+
+            const messageDiv = document.getElementById('message');
+            if (response.ok) {
+                const appointment = await response.json();
+                messageDiv.innerHTML = '<div class="message success">Appointment booked successfully! .</div>';
+                document.getElementById('bookingForm').reset();
+            } else {
+                const errorText = await response.text();
+                messageDiv.innerHTML = '<div class="message error">Failed to book appointment: ' + errorText + '</div>';
+            }
+        } catch (error) {
+            document.getElementById('message').innerHTML =
+                '<div class="message error">Booking failed. Please try again.</div>';
+        }
+    });
+</script>
+</body>
+</html>
