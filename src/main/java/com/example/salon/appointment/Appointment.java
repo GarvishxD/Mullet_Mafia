@@ -1,46 +1,36 @@
 package com.example.salon.appointment;
 
-import com.example.salon.service.ServiceItem;
 import com.example.salon.user.User;
+import com.example.salon.service.ServiceItem;
 import jakarta.persistence.*;
-
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "appointment")
 public class Appointment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "user_id")
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "service_item_id")
+    @ManyToOne
+    @JoinColumn(name = "service_item_id", nullable = false)
     private ServiceItem serviceItem;
 
-    @Column(nullable = false)
+    @Column(name = "date_time", nullable = false)
     private LocalDateTime dateTime;
-
-    @Enumerated(EnumType.STRING)
-    private AppointmentStatus status;
 
     private String notes;
 
-    // Constructors
+    @Enumerated(EnumType.STRING)
+    private AppointmentStatus status = AppointmentStatus.PENDING;
+
     public Appointment() {}
 
-    public Appointment(User user, ServiceItem serviceItem, LocalDateTime dateTime, AppointmentStatus status, String notes) {
-        this.user = user;
-        this.serviceItem = serviceItem;
-        this.dateTime = dateTime;
-        this.status = status;
-        this.notes = notes;
-    }
-
-    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -53,9 +43,9 @@ public class Appointment {
     public LocalDateTime getDateTime() { return dateTime; }
     public void setDateTime(LocalDateTime dateTime) { this.dateTime = dateTime; }
 
-    public AppointmentStatus getStatus() { return status; }
-    public void setStatus(AppointmentStatus status) { this.status = status; }
-
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
+
+    public AppointmentStatus getStatus() { return status; }
+    public void setStatus(AppointmentStatus status) { this.status = status; }
 }

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Salon Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B0000;
+            --primary-dark: #650000;
+            --accent-color: #CC0000;
+            --bg-primary: #0F0F0F;
+            --bg-secondary: #171717;
+            --bg-tertiary: #1F1F1F;
+            --text-primary: #F5F5F5;
+            --text-secondary: #CCCCCC;
+            --danger-color: #FF1744;
+            --shadow-red: 0 10px 30px rgba(139, 0, 0, 0.3);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+            background:
+                radial-gradient(ellipse at top left, rgba(139, 0, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(204, 0, 0, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-red);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .login-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle, rgba(139, 0, 0, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: backgroundMove 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+        }
+
+        .logo-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .login-form {
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid rgba(139, 0, 0, 0.3);
+            border-radius: 8px;
+            background: rgba(31, 31, 31, 0.8);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.2);
+            background: var(--bg-tertiary);
+            transform: translateY(-1px);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--text-primary);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.4);
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error {
+            background: rgba(255, 23, 68, 0.2);
+            color: var(--danger-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--danger-color);
+            text-align: center;
+            font-weight: 600;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(139, 0, 0, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-link a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+            color: var(--primary-color);
+            transform: translateX(-2px);
+        }
+
+        .credentials-hint {
+            background: rgba(139, 0, 0, 0.1);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .credentials-hint strong {
+            color: var(--text-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 2rem;
+                margin: 10px;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .form-group input {
+                padding: 14px 16px;
+            }
+
+            .btn-login {
+                padding: 16px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Dark mode enhancement */
+        @media (prefers-color-scheme: dark) {
+            .form-group input {
+                background: rgba(15, 15, 15, 0.9);
+            }
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for better accessibility */
+        .btn-login:focus,
+        .form-group input:focus,
+        .back-link a:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <div class="logo-section">
+        <div class="logo">🏪 Admin Portal</div>
+        <div class="logo-subtitle">Salon Management System</div>
+    </div>
+
+    <div class="credentials-hint">
+        <strong>Default Credentials:</strong><br>
+        Username: <code>admin</code> | Password: <code>admin123</code>
+    </div>
+
+    <div id="errorMessage" class="error" style="display: none;" role="alert"></div>
+
+    <form id="adminLoginForm" class="login-form">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    required
+                    value="admin"
+                    placeholder="Enter admin username"
+                    autocomplete="username"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    required
+                    value="admin123"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+            >
+        </div>
+
+        <button type="submit" class="btn-login" id="loginButton">
+            Login to Admin Panel
+        </button>
+    </form>
+
+    <div id="loading" class="loading">
+        Authenticating...
+    </div>
+
+    <div class="back-link">
+        <a href="/">← Back to Main Site</a>
+    </div>
+</div>
+
+<script>
+    // Modern JavaScript (ES2024 compatible)
+    const loginForm = document.getElementById('adminLoginForm');
+    const errorDiv = document.getElementById('errorMessage');
+    const loadingDiv = document.getElementById('loading');
+    const loginButton = document.getElementById('loginButton');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    // Check if already logged in
+    if (localStorage.getItem('adminToken')) {
+        window.location.href = '/admin.html';
+    }
+
+    // Enhanced form submission with modern JavaScript
+    loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const formData = {
+            username: usernameInput.value.trim(),
+            password: passwordInput.value
+        };
+
+        // Validation
+        if (!formData.username || !formData.password) {
+            showError('Please enter both username and password');
+            return;
+        }
+
+        // UI State Management
+        setLoadingState(true);
+        hideError();
+
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const responseText = await response.text();
+
+            if (response.ok && responseText) {
+                // Store token
+                localStorage.setItem('adminToken', responseText);
+
+                // Verify admin role (optional - JWT decode)
+                const isAdmin = await verifyAdminRole(responseText);
+
+                if (isAdmin) {
+                    // Success - redirect with delay for UX
+                    showSuccess('Login successful! Redirecting...');
+
+                    setTimeout(() => {
+                        window.location.href = '/admin.html';
+                    }, 1000);
+                } else {
+                    throw new Error('Access denied: Admin privileges required');
+                }
+            } else {
+                // Handle different error responses
+                const errorMessage = getErrorMessage(response.status, responseText);
+                throw new Error(errorMessage);
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            showError(error.message || 'Login failed. Please try again.');
+
+            // Clear password on error for security
+            passwordInput.value = '';
+            passwordInput.focus();
+        } finally {
+            setLoadingState(false);
+        }
+    });
+
+    // JWT token verification (optional)
+    async function verifyAdminRole(token) {
+        try {
+            // Basic JWT structure check
+            const parts = token.split('.');
+            if (parts.length !== 3) return false;
+
+            // Decode payload (basic check)
+            const payload = JSON.parse(atob(parts[1]));
+            const authorities = payload.authorities || [];
+
+            return authorities.includes('ROLE_ADMIN') ||
+                   authorities.includes('admin') ||
+                   payload.role === 'ADMIN';
+        } catch (error) {
+            console.warn('JWT verification failed:', error);
+            // If verification fails, still allow login attempt
+            return true;
+        }
+    }
+
+    // Enhanced error handling
+    function getErrorMessage(status, responseText) {
+        const errorMap = {
+            400: 'Invalid credentials provided',
+            401: 'Invalid username or password',
+            403: 'Access denied - Admin privileges required',
+            404: 'Login service not found',
+            429: 'Too many login attempts. Please try again later.',
+            500: 'Server error. Please try again later.',
+            502: 'Service unavailable. Please try again later.',
+            503: 'Service temporarily unavailable'
+        };
+
+        return errorMap[status] || responseText || 'Login failed. Please check your credentials.';
+    }
+
+    // UI State Management Functions
+    function setLoadingState(isLoading) {
+        loginButton.disabled = isLoading;
+        loadingDiv.style.display = isLoading ? 'block' : 'none';
+
+        if (isLoading) {
+            loginButton.textContent = 'Authenticating...';
+            loginButton.style.opacity = '0.7';
+        } else {
+            loginButton.textContent = 'Login to Admin Panel';
+            loginButton.style.opacity = '1';
+        }
+    }
+
+    function showError(message) {
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+        errorDiv.setAttribute('aria-live', 'polite');
+
+        // Auto-hide error after 5 seconds
+        setTimeout(hideError, 5000);
+    }
+
+    function hideError() {
+        errorDiv.style.display = 'none';
+    }
+
+    function showSuccess(message) {
+        // Remove existing error
+        hideError();
+
+        // Create success message
+        const successDiv = document.createElement('div');
+        successDiv.className = 'success';
+        successDiv.textContent = message;
+        successDiv.style.cssText = `
+            background: rgba(255, 68, 68, 0.2);
+            color: #FF4444;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #FF4444;
+            text-align: center;
+            font-weight: 600;
+            animation: slideIn 0.3s ease-out;
+        `;
+
+        loginForm.insertBefore(successDiv, loginForm.firstChild);
+
+        // Remove after 3 seconds
+        setTimeout(() => successDiv.remove(), 3000);
+    }
+
+    // Enhanced keyboard navigation
+    document.addEventListener('keydown', (event) => {
+        // Enter key on username field should focus password
+        if (event.key === 'Enter' && event.target === usernameInput) {
+            event.preventDefault();
+            passwordInput.focus();
+        }
+
+        // Escape key clears form
+        if (event.key === 'Escape') {
+            usernameInput.value = '';
+            passwordInput.value = '';
+            hideError();
+            usernameInput.focus();
+        }
+    });
+
+    // Auto-focus username field when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        usernameInput.focus();
+    });
+
+    // Form validation with real-time feedback
+    usernameInput.addEventListener('input', () => {
+        if (usernameInput.value.trim()) {
+            usernameInput.style.borderColor = 'rgba(139, 0, 0, 0.5)';
+        }
+    });
+
+    passwordInput.addEventListener('input', () => {
+        if (passwordInput.value) {
+            passwordInput.style.borderColor = 'rgba(139, 0, 0, 0.5)';
+        }
+    });
+
+    // Handle browser back/forward buttons
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            // Clear any cached states
+            setLoadingState(false);
+            hideError();
+        }
+    });
+
+    // Security: Clear sensitive data on page unload
+    window.addEventListener('beforeunload', () => {
+        if (!localStorage.getItem('adminToken')) {
+            passwordInput.value = '';
+        }
+    });
+</script>
+</body>
+</html>

@@ -33,5 +33,10 @@ INSERT INTO service_item (id, barber_id, name, price) VALUES (18, 6, 'Hair Color
 
 
 -- Create admin user (password: admin123)
+-- Create admin user (password: admin123)
 INSERT INTO users (id, username, email, password, role) VALUES
-(1, 'admin', 'admin@salon.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'ROLE_ADMIN');
+(1, 'admin', 'admin@salon.com', '123', 'ROLE_ADMIN');
+
+-- ADD THIS: Create regular user for testing (password: user123) - OPTIONAL
+INSERT INTO users (id, username, email, password, role) VALUES
+(2, 'user', 'user@salon.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'ROLE_USER');

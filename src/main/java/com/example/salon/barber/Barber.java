@@ -3,6 +3,7 @@ package com.example.salon.barber;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "barber")
 public class Barber {
 
     @Id
@@ -12,14 +13,8 @@ public class Barber {
     @Column(nullable = false, unique = true)
     private String name;
 
-    // Constructors
     public Barber() {}
 
-    public Barber(String name) {
-        this.name = name;
-    }
-
-    // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

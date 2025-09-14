@@ -1,42 +1,52 @@
 package com.example.salon.service;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/services")
+@RequestMapping("/api")
+@CrossOrigin(origins = "*")
 public class ServiceItemController {
 
-    private final ServiceItemRepository serviceItemRepository;
+    private final ServiceItemService serviceItemService;
 
-    public ServiceItemController(ServiceItemRepository serviceItemRepository) {
-        this.serviceItemRepository = serviceItemRepository;
+    public ServiceItemController(ServiceItemService serviceItemService) {
+        this.serviceItemService = serviceItemService;
     }
 
-    @GetMapping
-    public List<ServiceItem> getAllServices() {
-        return serviceItemRepository.findAll();
+    @GetMapping("/services")
+    public ResponseEntity<List<ServiceItem>> getAllServices() {
+        try {
+            List<ServiceItem> services = serviceItemService.getAllServices();
+            return ResponseEntity.ok(services);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 
-    @GetMapping("/barber/{barberId}")
-    public List<ServiceItem> getServicesByBarber(@PathVariable Long barberId) {
-        return serviceItemRepository.findByBarberId(barberId);
+    @GetMapping("/services/{id}")
+    public ResponseEntity<ServiceItem> getServiceById(@PathVariable Long id) {
+        try {
+            ServiceItem service = serviceItemService.getServiceById(id);
+            if (service != null) {
+                return ResponseEntity.ok(service);
+            } else {
+                return ResponseEntity.notFound().build();
+            }
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 
-    @PostMapping
-    public ServiceItem createService(@RequestBody ServiceItem serviceItem) {
-        return serviceItemRepository.save(serviceItem);
-    }
-
-    @PutMapping("/{id}")
-    public ServiceItem updateService(@PathVariable Long id, @RequestBody ServiceItem serviceItem) {
-        serviceItem.setId(id);
-        return serviceItemRepository.save(serviceItem);
-    }
-
-    @DeleteMapping("/{id}")
-    public void deleteService(@PathVariable Long id) {
-        serviceItemRepository.deleteById(id);
+    // ADD THIS: Get services by barber ID
+    @GetMapping("/services/barber/{barberId}")
+    public ResponseEntity<List<ServiceItem>> getServicesByBarberId(@PathVariable Long barberId) {
+        try {
+            List<ServiceItem> services = serviceItemService.getServicesByBarberId(barberId);
+            return ResponseEntity.ok(services);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 }
