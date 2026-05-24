@@ -3,61 +3,441 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Barbers - MulletMafia</title>
+
+    <title>Our Barbers - Mullet Mafia</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .barbers-hero{
+            margin:30px 0;
+            padding:90px 30px;
+            text-align:center;
+            border-radius:25px;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,.75),
+                rgba(0,0,0,.75)
+            ),
+            url("https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=80");
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        .barbers-hero h1{
+            color:white;
+            font-size:3rem;
+            margin-bottom:15px;
+        }
+
+        .barbers-hero p{
+            color:#d1d5db;
+        }
+
+        .barber-card{
+            background:#171a21;
+            border:1px solid #2a2f39;
+            border-radius:20px;
+            overflow:hidden;
+            transition:.3s;
+        }
+
+        .barber-card:hover{
+            transform:translateY(-5px);
+            border-color:#d4af37;
+        }
+
+        .barber-content{
+            padding:25px;
+        }
+
+        .barber-icon{
+
+            width:120px;
+            height:120px;
+
+            margin:20px auto;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            font-size:55px;
+
+            border-radius:50%;
+
+            background:
+            linear-gradient(
+                135deg,
+                #d4af37,
+                #f4d56a
+            );
+
+            color:#111;
+        }
+
+        .barber-name{
+            color:white;
+            font-size:1.5rem;
+            text-align:center;
+            margin-bottom:10px;
+        }
+
+        .barber-speciality{
+            text-align:center;
+            color:#d4af37;
+            margin-bottom:10px;
+            font-weight:600;
+        }
+
+        .rating{
+            text-align:center;
+            color:#fbbf24;
+            margin-bottom:10px;
+        }
+
+        .experience{
+            display:block;
+            width:max-content;
+            margin:auto;
+            padding:8px 15px;
+            border-radius:20px;
+            background:#222834;
+            color:#d4af37;
+            margin-bottom:15px;
+        }
+
+        .barber-description{
+            color:#cbd5e1;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .view-btn{
+            width:100%;
+            margin-bottom:15px;
+        }
+
+        .review-section{
+            margin-top:15px;
+        }
+
+        .review-section select,
+        .review-section textarea{
+
+            width:100%;
+            padding:10px;
+            border-radius:10px;
+            border:none;
+            margin-bottom:10px;
+        }
+
+        .review-section textarea{
+            min-height:90px;
+            resize:vertical;
+        }
+
+        .review-card{
+
+            background:#1f2430;
+
+            padding:12px;
+
+            margin-top:10px;
+
+            border-radius:10px;
+
+            color:white;
+        }
+
+        .review-card strong{
+            color:#d4af37;
+        }
+    <button
+class="like-btn"
+onclick="likeReview(${review.id})">
+
+👍 Helpful
+
+<span id="likes-${review.id}">
+${review.likes || 0}
+</span>
+
+</button>
+        async function likeReview(reviewId){
+
+    const response =
+    await fetch(
+
+        `/api/reviews/${reviewId}/like`,
+
+        {
+            method:"PUT"
+        }
+    );
+
+    const review =
+    await response.json();
+
+    document.getElementById(
+        `likes-${reviewId}`
+    ).innerText =
+    review.likes;
+}
+    </style>
+
 </head>
+
 <body>
+
 <header>
+
     <div class="container">
+
         <div class="header-content">
-            <div class="logo">MulletMafia</div>
+
+            <div class="logo">
+                MULLET MAFIA
+            </div>
+
             <nav>
+
                 <a href="index.html">Home</a>
+
                 <a href="login.html">Login</a>
+
                 <a href="signup.html">Sign Up</a>
+                <a href="my-bookings.html">
+                    My Bookings
+                </a>
 
             </nav>
+
         </div>
+
     </div>
+
 </header>
 
 <main class="container">
-    <h2 style="text-align: center; margin: 2rem 0;">Choose Your Barber</h2>
-    <div id="barbersList" class="grid">
-        <!-- Barbers will be loaded here -->
-    </div>
+
+    <section class="barbers-hero">
+
+        <h1>Choose Your Barber</h1>
+
+        <p>
+            Meet our professional grooming specialists and
+            find the perfect barber for your next appointment.
+        </p>
+
+    </section>
+
+    <div id="barbersList" class="grid"></div>
+
 </main>
 
 <script>
-    async function loadBarbers() {
-        try {
-            const response = await fetch('/api/barbers');
-            const barbers = await response.json();
 
-            const barbersListDiv = document.getElementById('barbersList');
-            barbersListDiv.innerHTML = barbers.map(barber => `
-                <div class="card">
-                    <h3>${barber.name}</h3>
-                    <p>Professional barber with years of experience</p>
-                    <button class="btn" onclick="viewServices(${barber.id}, '${barber.name}')">
-                        View Services
-                    </button>
-                </div>
-            `).join('');
+    function getSpeciality(index){
 
-        } catch (error) {
-            console.error('Error loading barbers:', error);
-            document.getElementById('barbersList').innerHTML =
-                '<div class="message error">Failed to load barbers. Please try again.</div>';
-        }
+    const specialities = [
+
+    'Skin Fade Expert',
+
+    'Beard Styling Specialist',
+
+    'Hair Colour Artist',
+
+    'Classic Cuts Master'
+
+    ];
+
+    return specialities[index % specialities.length];
     }
 
-    function viewServices(barberId, barberName) {
-        window.location.href = `services.html?barberId=${barberId}&barberName=${encodeURIComponent(barberName)}`;
+    async function loadBarbers(){
+
+    try{
+
+    const response =
+    await fetch('/api/barbers');
+
+    const barbers =
+    await response.json();
+
+    const barbersListDiv =
+    document.getElementById('barbersList');
+
+    barbersListDiv.innerHTML =
+
+    barbers.map((barber,index)=>`
+
+    <div class="barber-card">
+
+    <div class="barber-content">
+
+    <div class="barber-icon">
+    💈
+    </div>
+
+    <h3 class="barber-name">
+    ${barber.name}
+    </h3>
+
+    <div class="barber-speciality">
+    ${getSpeciality(index)}
+    </div>
+
+    <div class="rating">
+    ★★★★★
+    </div>
+
+    <div class="experience">
+    5+ Years Experience
+    </div>
+
+    <p class="barber-description">
+    Professional barber delivering premium
+    haircuts, beard styling and grooming services.
+    </p>
+
+    <button
+    class="btn view-btn"
+    onclick="viewServices(
+    ${barber.id},
+    '${barber.name}'
+    )">
+    View Services
+    </button>
+
+
+
+
+    </div>
+
+    </div>
+
+    </div>
+
+    `).join('');
+
+    barbers.forEach(barber=>{
+
+    loadReviews(barber.id);
+
+    });
+
+    }
+    catch(error){
+
+    document.getElementById('barbersList').innerHTML =
+    '<div class="message error">Failed to load barbers.</div>';
+
+    }
     }
 
-    // Load barbers when page loads
+    async function submitReview(barberId){
+
+    const username =
+    localStorage.getItem("username");
+
+    if(!username){
+
+    alert("Please login first");
+
+    return;
+    }
+
+    const rating =
+    document.getElementById(
+    `rating-${barberId}`
+    ).value;
+
+    const comment =
+    document.getElementById(
+    `review-${barberId}`
+    ).value;
+
+    if(!comment){
+
+    alert("Please write a review");
+
+    return;
+    }
+
+    await fetch("/api/reviews",{
+
+    method:"POST",
+
+    headers:{
+    "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+
+    username,
+    barberId,
+    rating,
+    comment
+
+    })
+
+    });
+
+    document.getElementById(
+    `review-${barberId}`
+    ).value = "";
+
+    loadReviews(barberId);
+    }
+
+    async function loadReviews(barberId){
+
+    const response =
+    await fetch(
+    `/api/reviews/${barberId}`
+    );
+
+    const reviews =
+    await response.json();
+
+    document.getElementById(
+    `reviews-${barberId}`
+    ).innerHTML =
+
+    reviews.map(review=>`
+
+    <div class="review-card">
+
+    <strong>
+    ${review.user.username}
+    </strong>
+
+    <br>
+
+    ⭐ ${review.rating}/5
+
+    <br><br>
+
+    ${review.comment}
+
+    </div>
+
+    `).join('');
+    }
+
+    function viewServices(barberId,barberName){
+
+    window.location.href =
+    `services.html?barberId=${barberId}&barberName=${encodeURIComponent(barberName)}`;
+    }
+
     loadBarbers();
+
 </script>
+
 </body>
 </html>

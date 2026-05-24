@@ -3,116 +3,369 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Appointment -Mullet Mafia</title>
+
+    <title>Book Appointment - Mullet Mafia</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .booking-hero{
+
+            margin:30px 0;
+
+            padding:70px 30px;
+
+            text-align:center;
+
+            border-radius:25px;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,.70),
+                rgba(0,0,0,.70)
+            ),
+            url("https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1800&q=80");
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        .booking-hero h1{
+
+            color:white;
+
+            font-size:3rem;
+
+            margin-bottom:15px;
+        }
+
+        .booking-hero p{
+
+            color:#d1d5db;
+        }
+
+        .booking-card{
+
+            max-width:800px;
+
+            margin:auto;
+
+            background:#171a21;
+
+            border:1px solid #2a2f39;
+
+            border-radius:20px;
+
+            padding:30px;
+        }
+
+        .service-summary{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            background:#1f2430;
+
+            border-radius:15px;
+
+            padding:20px;
+
+            margin-bottom:25px;
+        }
+
+        .service-summary h3{
+
+            color:white;
+        }
+
+        .service-summary p{
+
+            color:#d4af37;
+
+            font-size:1.4rem;
+
+            font-weight:700;
+        }
+
+        .login-warning{
+
+            text-align:center;
+
+            margin-top:20px;
+        }
+
+        .login-warning a{
+
+            color:#d4af37;
+        }
+
+    </style>
+
 </head>
+
 <body>
+
 <header>
     <div class="container">
+
         <div class="header-content">
-            <div class="logo">Mullet Mafia</div>
+
+            <div class="logo">
+                MULLET MAFIA
+            </div>
+
             <nav>
                 <a href="index.html">Home</a>
                 <a href="barbers.html">Back to Barbers</a>
                 <a href="login.html">Login</a>
             </nav>
+
         </div>
+
     </div>
 </header>
 
 <main class="container">
-    <div class="form-container">
-        <h2 id="bookingTitle" style="text-align: center; margin-bottom: 2rem;">Book Appointment</h2>
-        <div id="serviceDetails" class="card" style="margin-bottom: 1rem;">
-            <!-- Service details will be loaded here -->
-        </div>
-        <div id="message"></div>
-        <form id="bookingForm">
-            <div class="form-group">
-                <label for="appointmentDate">Date:</label>
-                <input type="date" id="appointmentDate" name="appointmentDate" required>
-            </div>
-            <div class="form-group">
-                <label for="appointmentTime">Time:</label>
-                <input type="time" id="appointmentTime" name="appointmentTime" required>
-            </div>
-            <div class="form-group">
-                <label for="notes">Notes (optional):</label>
-                <textarea id="notes" name="notes" placeholder="Any special requests or notes..."></textarea>
-            </div>
-            <div class="form-group">
-                <button type="submit" class="btn" style="width: 100%;">Book Appointment</button>
-            </div>
-        </form>
-        <p style="text-align: center; margin-top: 1rem; color: #666;">
-            Please <a href="login.html">login</a> to book an appointment
+
+    <section class="booking-hero">
+
+        <h1 id="bookingTitle">
+            Book Appointment
+        </h1>
+
+        <p>
+            Choose your preferred date and time.
         </p>
+
+    </section>
+
+    <div class="booking-card">
+
+        <div id="serviceDetails" class="service-summary">
+
+            <h3>Select a Service</h3>
+
+            <p>₹0</p>
+
+        </div>
+
+        <div id="message"></div>
+
+        <form id="bookingForm">
+
+            <div class="form-group">
+
+                <label for="appointmentDate">
+
+                    Appointment Date
+
+                </label>
+
+                <input
+                        type="date"
+                        id="appointmentDate"
+                        required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="appointmentTime">
+
+                    Appointment Time
+
+                </label>
+
+                <input
+                        type="time"
+                        id="appointmentTime"
+                        required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="notes">
+
+                    Additional Notes
+
+                </label>
+
+                <textarea
+                        id="notes"
+                        placeholder="Special requests, preferred style, etc."></textarea>
+
+            </div>
+
+            <button
+                    type="submit"
+                    class="btn"
+                    style="width:100%;">
+
+                Confirm Booking
+
+            </button>
+
+        </form>
+
+        <div class="login-warning">
+
+            Need an account?
+            <a href="login.html">
+                Login here
+            </a>
+
+        </div>
+
     </div>
+
 </main>
 
 <script>
-    const urlParams = new URLSearchParams(window.location.search);
-    const serviceId = urlParams.get('serviceId');
-    const serviceName = urlParams.get('serviceName');
-    const barberName = urlParams.get('barberName');
-    const price = urlParams.get('price');
 
-    // Update page content with service details
-    if (serviceName && barberName && price) {
-        document.getElementById('bookingTitle').textContent = `Book ${serviceName}`;
-        document.getElementById('serviceDetails').innerHTML = `
-            <h3>${serviceName} with ${barberName}</h3>
-            <p class="price">₹${price}</p>
-        `;
+    const urlParams =
+    new URLSearchParams(window.location.search);
+
+    const serviceId =
+    urlParams.get('serviceId');
+
+    const serviceName =
+    urlParams.get('serviceName');
+
+    const barberName =
+    urlParams.get('barberName');
+
+    const price =
+    urlParams.get('price');
+
+    if(serviceName && barberName && price){
+
+    document.getElementById('bookingTitle').textContent =
+    `Book ${serviceName}`;
+
+    document.getElementById('serviceDetails').innerHTML = `
+
+    <div>
+
+    <h3>
+    ${serviceName}
+    </h3>
+
+    <small>
+    with ${barberName}
+    </small>
+
+    </div>
+
+    <p>
+    ₹${price}
+    </p>
+
+    `;
+
     }
 
-    // Set minimum date to today
-    const today = new Date().toISOString().split('T');
-    document.getElementById('appointmentDate').setAttribute('min', today);
+    const today =
+    new Date().toISOString().split('T')[0];
 
-    document.getElementById('bookingForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
+    document
+    .getElementById('appointmentDate')
+    .setAttribute('min', today);
 
-        const token = localStorage.getItem('jwtToken');
-        if (!token) {
-            document.getElementById('message').innerHTML =
-                '<div class="message error">Please <a href="login.html">login</a> first to book an appointment.</div>';
-            return;
-        }
+    document
+    .getElementById('bookingForm')
+    .addEventListener('submit', async function(e){
 
-        const date = document.getElementById('appointmentDate').value;
-        const time = document.getElementById('appointmentTime').value;
-        const notes = document.getElementById('notes').value;
-        const dateTime = date + 'T' + time + ':00';
+    e.preventDefault();
 
-        try {
-            const response = await fetch('/api/appointments', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + token
-                },
-                body: JSON.stringify({
-                    serviceItemId: parseInt(serviceId),
-                    dateTime: dateTime,
-                    notes: notes
-                })
-            });
+    const token =
+    localStorage.getItem('jwtToken');
 
-            const messageDiv = document.getElementById('message');
-            if (response.ok) {
-                const appointment = await response.json();
-                messageDiv.innerHTML = '<div class="message success">Appointment booked successfully! .</div>';
-                document.getElementById('bookingForm').reset();
-            } else {
-                const errorText = await response.text();
-                messageDiv.innerHTML = '<div class="message error">Failed to book appointment: ' + errorText + '</div>';
-            }
-        } catch (error) {
-            document.getElementById('message').innerHTML =
-                '<div class="message error">Booking failed. Please try again.</div>';
-        }
+    if(!token){
+
+    document.getElementById('message').innerHTML =
+    '<div class="message error">Please login first.</div>';
+
+    return;
+    }
+
+    const date =
+    document.getElementById('appointmentDate').value;
+
+    const time =
+    document.getElementById('appointmentTime').value;
+
+    const notes =
+    document.getElementById('notes').value;
+
+    const dateTime =
+    date + 'T' + time + ':00';
+
+    try{
+
+    const response =
+    await fetch('/api/appointments',{
+
+    method:'POST',
+
+    headers:{
+    'Content-Type':'application/json',
+    'Authorization':'Bearer ' + token
+    },
+
+    body:JSON.stringify({
+
+    serviceItemId:
+    parseInt(serviceId),
+
+    dateTime,
+
+    notes
+
+    })
+
     });
+
+    const messageDiv =
+    document.getElementById('message');
+
+    if(response.ok){
+
+    messageDiv.innerHTML =
+    '<div class="message success">Appointment booked successfully!</div>';
+
+    document
+    .getElementById('bookingForm')
+    .reset();
+
+    }
+    else{
+
+    const errorText =
+    await response.text();
+
+    messageDiv.innerHTML =
+    '<div class="message error">Failed: ' +
+    errorText +
+    '</div>';
+
+    }
+
+    }
+    catch(error){
+
+    document.getElementById('message').innerHTML =
+    '<div class="message error">Booking failed. Please try again.</div>';
+
+    }
+
+    });
+
 </script>
+
 </body>
 </html>

@@ -4,79 +4,248 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services - Mullet Mafia</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .services-hero{
+            margin:30px 0;
+            padding:80px 30px;
+            border-radius:25px;
+            text-align:center;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,.65),
+                rgba(0,0,0,.65)
+            ),
+            url("https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1800&q=80");
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        .services-hero h1{
+            color:white;
+            font-size:3.2rem;
+            margin-bottom:15px;
+        }
+
+        .services-hero p{
+            color:#d1d5db;
+            max-width:700px;
+            margin:auto;
+        }
+
+        .service-card{
+            background:#171a21;
+            border:1px solid #2a2f39;
+            border-radius:20px;
+            overflow:hidden;
+            transition:.3s;
+        }
+
+        .service-card:hover{
+            transform:translateY(-6px);
+            border-color:#d4af37;
+        }
+
+        .service-image{
+            width:100%;
+            height:240px;
+            object-fit:cover;
+        }
+
+        .service-content{
+            padding:20px;
+        }
+
+        .service-title{
+            font-size:1.4rem;
+            color:white;
+            margin-bottom:10px;
+        }
+
+        .service-description{
+            color:#cbd5e1;
+            margin-bottom:15px;
+        }
+
+        .price-tag{
+            font-size:1.4rem;
+            font-weight:700;
+            color:#d4af37;
+            margin-bottom:20px;
+        }
+
+        .book-btn{
+            width:100%;
+        }
+    </style>
+
 </head>
+
 <body>
+
 <header>
     <div class="container">
+
         <div class="header-content">
-            <div class="logo">Mullet Mafia</div>
+
+            <div class="logo">
+                MULLET MAFIA
+            </div>
+
             <nav>
                 <a href="index.html">Home</a>
                 <a href="barbers.html">Back to Barbers</a>
                 <a href="login.html">Login</a>
-
+                <a href="my-bookings.html">
+                    My Bookings
+                </a>
             </nav>
+
         </div>
+
     </div>
 </header>
 
 <main class="container">
-    <h2 id="pageTitle" style="text-align: center; margin: 2rem 0;">Services</h2>
+
+    <section class="services-hero">
+
+        <h1 id="pageTitle">
+            Premium Services
+        </h1>
+
+        <p>
+            Choose from our professional grooming services
+            crafted by experienced barbers.
+        </p>
+
+    </section>
+
     <div id="servicesList" class="grid">
-        <!-- Services will be loaded here -->
     </div>
+
 </main>
 
 <script>
+
     const urlParams = new URLSearchParams(window.location.search);
+
     const barberId = urlParams.get('barberId');
     const barberName = urlParams.get('barberName');
 
-    if (barberName) {
-        document.getElementById('pageTitle').textContent = `Services by ${barberName}`;
+    if(barberName){
+
+        document.getElementById('pageTitle').textContent =
+        `Services by ${barberName}`;
     }
 
-    async function loadServices() {
-        if (!barberId) {
+    function getServiceImage(serviceName){
+
+        const name = serviceName.toLowerCase();
+
+        if(name.includes('hair')){
+            return 'https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=1200&q=80';
+        }
+
+        if(name.includes('beard')){
+            return 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=80';
+        }
+
+        if(name.includes('color')){
+            return 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80';
+        }
+
+        return 'https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=1200&q=80';
+    }
+
+    async function loadServices(){
+
+        if(!barberId){
+
             document.getElementById('servicesList').innerHTML =
-                '<div class="message error">No barber selected. Please go back and select a barber.</div>';
+            '<div class="message error">No barber selected.</div>';
+
             return;
         }
 
-        try {
-            const response = await fetch(`/api/services/barber/${barberId}`);
-            const services = await response.json();
+        try{
 
-            const servicesListDiv = document.getElementById('servicesList');
-            servicesListDiv.innerHTML = services.map(service => `
-                <div class="card">
-                    <div class="service-item">
-                        <div>
-                            <h3>${service.name}</h3>
-                            <p>Professional ${service.name.toLowerCase()} service</p>
-                        </div>
-                        <div class="price">₹${service.price}</div>
+            const response =
+            await fetch(`/api/services/barber/${barberId}`);
+
+            const services =
+            await response.json();
+
+            const servicesListDiv =
+            document.getElementById('servicesList');
+
+            servicesListDiv.innerHTML =
+            services.map(service => `
+
+            <div class="service-card">
+
+                <img
+                class="service-image"
+                src="${getServiceImage(service.name)}"
+                alt="${service.name}">
+
+                <div class="service-content">
+
+                    <h3 class="service-title">
+                        ${service.name}
+                    </h3>
+
+                    <p class="service-description">
+                        Premium professional ${service.name.toLowerCase()}
+                        service delivered by experienced barbers.
+                    </p>
+
+                    <div class="price-tag">
+                        ₹${service.price}
                     </div>
-                    <button class="btn" onclick="bookService(${service.id}, '${service.name}', ${service.price})">
+
+                    <button
+                    class="btn book-btn"
+                    onclick="bookService(${service.id},
+                    '${service.name}',
+                    ${service.price})">
+
                         Book Now
+
                     </button>
+
                 </div>
+
+            </div>
+
             `).join('');
 
-        } catch (error) {
-            console.error('Error loading services:', error);
+        }
+        catch(error){
+
             document.getElementById('servicesList').innerHTML =
-                '<div class="message error">Failed to load services. Please try again.</div>';
+            '<div class="message error">Failed to load services.</div>';
         }
     }
 
-    function bookService(serviceId, serviceName, price) {
-        window.location.href = `booking.html?serviceId=${serviceId}&serviceName=${encodeURIComponent(serviceName)}&barberName=${encodeURIComponent(barberName)}&price=${price}`;
+    function bookService(
+    serviceId,
+    serviceName,
+    price
+    ){
+
+    window.location.href =
+    `booking.html?serviceId=${serviceId}&serviceName=${encodeURIComponent(serviceName)}&barberName=${encodeURIComponent(barberName)}&price=${price}`;
+
     }
 
-    // Load services when page loads
     loadServices();
+
 </script>
+
 </body>
 </html>

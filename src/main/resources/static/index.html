@@ -3,64 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Salon</title>
+
+    <title>Mullet Mafia | Premium Grooming</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+            margin:50px 0;
+        }
+
+        .stat-card{
+            background:#171a21;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            border:1px solid #2a2f39;
+        }
+
+        .stat-card h3{
+            font-size:2rem;
+            color:#d4af37;
+        }
+
+        .services-preview{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:25px;
+            margin:40px 0;
+        }
+
+        .service-preview-card{
+            background:#171a21;
+            border-radius:20px;
+            overflow:hidden;
+            border:1px solid #2a2f39;
+        }
+
+        .service-preview-card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .service-preview-card div{
+            padding:20px;
+        }
+
+        .service-preview-card h3{
+            margin-bottom:10px;
+            color:white;
+        }
+
+        .service-preview-card p{
+            color:#d1d5db;
+        }
+
+        .review-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:20px;
+            margin:40px 0;
+        }
+
+        .review-card{
+            background:#171a21;
+            border-radius:20px;
+            padding:25px;
+            border:1px solid #2a2f39;
+        }
+
+        .review-card h4{
+            color:#d4af37;
+            margin-top:10px;
+        }
+
+        .cta{
+            text-align:center;
+            padding:60px 20px;
+            margin:50px 0;
+            border-radius:20px;
+            background:#171a21;
+        }
+
+    </style>
+
 </head>
+
 <body>
+
 <header>
+
     <div class="container">
+
         <div class="header-content">
-            <div class="logo">Mullet Mafia</div>
+
+            <div class="logo">
+                MULLET MAFIA
+            </div>
+
             <nav>
+
                 <a href="index.html">Home</a>
+
                 <a href="barbers.html">Book Appointment</a>
+
                 <a href="login.html">Login</a>
+
                 <a href="signup.html">Sign Up</a>
+                <a href="my-bookings.html">
+                    My Bookings
+                </a>
             </nav>
+
         </div>
+
     </div>
+
 </header>
 
 <main class="container">
+
     <section class="hero">
-        <h1>Look Sharp, Feel Great</h1>
-        <p>Experience premium grooming services with our expert barbers</p>
-        <a href="barbers.html" class="btn">Book Your Appointment</a>
+
+        <h1>
+            Look Sharp. Feel Great.
+        </h1>
+
+        <p>
+            Premium grooming services crafted by expert barbers.
+            Haircuts, beard styling and modern grooming tailored to your style.
+        </p>
+
+        <a href="barbers.html" class="btn">
+            Book Your Appointment
+        </a>
+
     </section>
 
     <section>
-        <h2 style="text-align: center; margin: 2rem 0;">Opening Hours</h2>
+
+        <h2>
+            Why Choose Mullet Mafia
+        </h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>10K+</h3>
+                <p>Happy Clients</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>15+</h3>
+                <p>Expert Barbers</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>4.9★</h3>
+                <p>Average Rating</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>8+</h3>
+                <p>Years Experience</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>
+            Featured Services
+        </h2>
+
+        <div class="services-preview">
+
+            <div class="service-preview-card">
+
+                <img
+                        src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=1200&q=80">
+
+                <div>
+
+                    <h3>
+                        Premium Haircut
+                    </h3>
+
+                    <p>
+                        Modern fades, classic cuts and premium styling.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="service-preview-card">
+
+                <img
+                        src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=80">
+
+                <div>
+
+                    <h3>
+                        Beard Styling
+                    </h3>
+
+                    <p>
+                        Shape, trim and maintain your beard professionally.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="service-preview-card">
+
+                <img
+                        src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80">
+
+                <div>
+
+                    <h3>
+                        Hair Colour
+                    </h3>
+
+                    <p>
+                        Premium colouring and styling by experts.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="opening-hours-section">
+
+        <h2>
+            Opening Hours
+        </h2>
+
         <div class="hours-table">
+
             <div class="hours-row">
-                <span><strong>Monday</strong></span>
+                <span>Monday</span>
                 <span>9:00 AM - 8:00 PM</span>
             </div>
+
             <div class="hours-row">
-                <span><strong>Tuesday</strong></span>
+                <span>Tuesday</span>
                 <span>9:00 AM - 8:00 PM</span>
             </div>
+
             <div class="hours-row">
-                <span><strong>Wednesday</strong></span>
+                <span>Wednesday</span>
                 <span>9:00 AM - 8:00 PM</span>
             </div>
+
             <div class="hours-row">
-                <span><strong>Thursday</strong></span>
+                <span>Thursday</span>
                 <span>9:00 AM - 8:00 PM</span>
             </div>
+
             <div class="hours-row">
-                <span><strong>Friday</strong></span>
+                <span>Friday</span>
                 <span>9:00 AM - 8:00 PM</span>
             </div>
+
             <div class="hours-row">
-                <span><strong>Saturday</strong></span>
+                <span>Saturday</span>
                 <span>9:00 AM - 8:00 PM</span>
             </div>
-            <div class="hours-row closed">
-                <span><strong>Sunday</strong></span>
+
+            <div class="hours-row closed-row">
+                <span>Sunday</span>
                 <span>Closed</span>
             </div>
+
         </div>
+
     </section>
+
+    <section>
+
+        <h2>
+            Customer Reviews
+        </h2>
+
+        <div class="review-grid">
+
+            <div class="review-card">
+
+                ★★★★★
+
+                <p>
+                    Best haircut I've had in years. Amazing atmosphere.
+                </p>
+
+                <h4>
+                    Rahul Sharma
+                </h4>
+
+            </div>
+
+            <div class="review-card">
+
+                ★★★★★
+
+                <p>
+                    Professional staff and excellent beard styling.
+                </p>
+
+                <h4>
+                    Aman Verma
+                </h4>
+
+            </div>
+
+            <div class="review-card">
+
+                ★★★★★
+
+                <p>
+                    Great service, friendly barbers and premium experience.
+                </p>
+
+                <h4>
+                    Karan Singh
+                </h4>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>
+            Ready For Your Next Look?
+        </h2>
+
+        <p style="margin-bottom:20px;">
+            Book your appointment today with our expert barbers.
+        </p>
+
+        <a href="barbers.html" class="btn">
+            Book Now
+        </a>
+
+    </section>
+
 </main>
+
 </body>
 </html>

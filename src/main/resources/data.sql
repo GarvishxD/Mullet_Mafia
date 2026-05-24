@@ -38,10 +38,12 @@ INSERT INTO service_item (id, barber_id, name, price) VALUES (19, 7, 'Cutting', 
 INSERT INTO service_item (id, barber_id, name, price) VALUES (20, 7, 'Beard Cutting', 280.00);
 INSERT INTO service_item (id, barber_id, name, price) VALUES (21, 7, 'Hair Coloring', 900.00);
 
+INSERT INTO users (username, email, password, role)
+VALUES
+('admin', 'admin@salon.com', '123', 'ROLE_ADMIN');
 
-INSERT INTO users (id, username, email, password, role) VALUES
-(1, 'admin', 'admin@salon.com', '123', 'ROLE_ADMIN');
-
-
-INSERT INTO users (id, username, email, password, role) VALUES
-(2, 'user', 'user@salon.com', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.', 'ROLE_USER');
+INSERT INTO users (username, email, password, role)
+VALUES
+('user', 'user@salon.com',
+'$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.',
+'ROLE_USER');

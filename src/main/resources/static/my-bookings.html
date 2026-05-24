@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Mullet Mafia</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .page-title{
+            margin:40px 0 20px;
+            text-align:center;
+            color:white;
+        }
+
+        .booking-card{
+            background:#171a21;
+            border:1px solid #2a2f39;
+            border-radius:20px;
+            padding:25px;
+            margin-bottom:20px;
+        }
+
+        .booking-card h3{
+            color:white;
+            margin-bottom:10px;
+        }
+
+        .booking-card p{
+            color:#d1d5db;
+            margin:8px 0;
+        }
+
+        .booking-actions{
+            margin-top:20px;
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        .review-btn{
+            background:#d4af37;
+            color:#111;
+        }
+
+        .cancel-btn{
+            background:#ef4444;
+            color:white;
+        }
+
+        .status{
+            display:inline-block;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:14px;
+            font-weight:600;
+        }
+
+        .approved{
+            background:#10b981;
+            color:white;
+        }
+
+        .pending{
+            background:#f59e0b;
+            color:white;
+        }
+
+        .rejected{
+            background:#ef4444;
+            color:white;
+        }
+
+        .empty-state{
+            text-align:center;
+            margin-top:50px;
+        }
+
+        .empty-state h2{
+            color:white;
+            margin-bottom:15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+
+        <div class="header-content">
+
+            <div class="logo">
+                Mullet Mafia
+            </div>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="barbers.html">Book Appointment</a>
+            </nav>
+
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <h1 class="page-title">
+        My Bookings
+    </h1>
+
+    <div id="bookingsContainer"></div>
+
+</main>
+
+<!-- Review Modal -->
+
+<div id="reviewModal" class="modal">
+
+    <div class="modal-content">
+
+        <h3>Rate Your Experience</h3>
+
+        <select id="reviewRating">
+
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★</option>
+            <option value="3">★★★</option>
+            <option value="2">★★</option>
+            <option value="1">★</option>
+
+        </select>
+
+        <textarea
+                id="reviewComment"
+                placeholder="Tell us about your experience">
+        </textarea>
+
+        <button
+                class="btn"
+                onclick="submitReview()">
+
+            Submit Review
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    let selectedBarberId = null;
+
+    async function loadBookings(){
+
+        try{
+
+            const username = "user";
+
+            const response =
+            await fetch(
+                `/api/appointments/user/${username}`
+            );
+
+            if(!response.ok){
+
+                throw new Error(
+                    "Server returned " +
+                    response.status
+                );
+            }
+
+            const bookings =
+            await response.json();
+
+            console.log(bookings);
+
+            if(bookings.length === 0){
+
+                document.getElementById(
+                    "bookingsContainer"
+                ).innerHTML =
+
+                `
+                <div class="empty-state">
+
+                    <h2>
+                        No Bookings Yet
+                    </h2>
+
+                    <a
+                    href="barbers.html"
+                    class="btn">
+
+                        Book Appointment
+
+                    </a>
+
+                </div>
+                `;
+
+                return;
+            }
+
+            document.getElementById(
+                "bookingsContainer"
+            ).innerHTML =
+
+            bookings.map(booking => `
+
+            <div class="booking-card">
+
+                <h3>
+                    ${booking.serviceItem.name}
+                </h3>
+
+                <p>
+                    Date:
+                    ${booking.dateTime}
+                </p>
+
+                <p>
+
+                    Status:
+
+                    <span class="status ${booking.status.toLowerCase()}">
+
+                        ${booking.status}
+
+                    </span>
+
+                </p>
+
+                <div class="booking-actions">
+
+                    <button
+                    class="btn review-btn"
+                    onclick="openReviewModal(1)">
+
+                        ⭐ Write Review
+
+                    </button>
+
+                    <button
+                    class="btn cancel-btn"
+                    onclick="cancelBooking(${booking.id})">
+
+                        Cancel Booking
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            `).join('');
+
+        }
+        catch(error){
+
+            console.error(error);
+
+            document.getElementById(
+                "bookingsContainer"
+            ).innerHTML =
+
+            `
+            <div class="empty-state">
+
+                <h2>
+                    ${error.message}
+                </h2>
+
+            </div>
+            `;
+        }
+    }
+
+    function openReviewModal(barberId){
+
+        selectedBarberId = barberId;
+
+        document.getElementById(
+            "reviewModal"
+        ).style.display = "block";
+    }
+
+    async function submitReview(){
+
+        const rating =
+        document.getElementById(
+            "reviewRating"
+        ).value;
+
+        const comment =
+        document.getElementById(
+            "reviewComment"
+        ).value;
+
+        if(comment.trim() === ""){
+
+            alert(
+                "Please write a review"
+            );
+
+            return;
+        }
+
+        try{
+
+            const response =
+            await fetch(
+                "/api/reviews",
+                {
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                        "application/json"
+                    },
+
+                    body:JSON.stringify({
+
+                        username:"user",
+                        barberId:selectedBarberId,
+                        rating,
+                        comment
+
+                    })
+
+                }
+            );
+
+            if(response.ok){
+
+                alert(
+                    "Review submitted successfully"
+                );
+
+                document.getElementById(
+                    "reviewModal"
+                ).style.display = "none";
+
+                document.getElementById(
+                    "reviewComment"
+                ).value = "";
+            }
+
+        }catch(error){
+
+            alert(
+                "Failed to submit review"
+            );
+        }
+    }
+
+    async function cancelBooking(id){
+
+        try{
+
+            await fetch(
+                `/api/appointments/${id}/cancel`,
+                {
+                    method:"PUT"
+                }
+            );
+
+            loadBookings();
+
+        }catch(error){
+
+            alert(
+                "Failed to cancel booking"
+            );
+        }
+    }
+
+    window.onclick = function(event){
+
+        const modal =
+        document.getElementById(
+            "reviewModal"
+        );
+
+        if(event.target === modal){
+
+            modal.style.display =
+            "none";
+        }
+    }
+
+    loadBookings();
+
+</script>
+
+</body>
+</html>

@@ -4,47 +4,191 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Mullet Mafia</title>
+
     <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .auth-wrapper{
+            min-height:80vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:40px 0;
+        }
+
+        .auth-card{
+            width:100%;
+            max-width:500px;
+            background:#171a21;
+            border:1px solid #2a2f39;
+            border-radius:20px;
+            padding:40px;
+            box-shadow:0 20px 40px rgba(0,0,0,.25);
+        }
+
+        .auth-title{
+            text-align:center;
+            color:#fff;
+            margin-bottom:10px;
+            font-size:2.2rem;
+            font-weight:700;
+        }
+
+        .auth-subtitle{
+            text-align:center;
+            color:#9ca3af;
+            margin-bottom:30px;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        .form-group label{
+            display:block;
+            color:#fff;
+            margin-bottom:8px;
+            font-weight:600;
+        }
+
+        .form-group input{
+            width:100%;
+            padding:14px;
+            border-radius:12px;
+            border:1px solid #374151;
+            background:#1f2937;
+            color:#fff;
+            font-size:15px;
+        }
+
+        .form-group input:focus{
+            outline:none;
+            border-color:#d4af37;
+        }
+
+        .btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:#d4af37;
+            color:#111;
+            font-weight:700;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            background:#f1cb54;
+        }
+
+        .auth-footer{
+            text-align:center;
+            margin-top:20px;
+            color:#d1d5db;
+        }
+
+        .auth-footer a{
+            color:#d4af37;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .message{
+            margin-bottom:20px;
+        }
+    </style>
+
 </head>
+
 <body>
+
 <header>
     <div class="container">
         <div class="header-content">
-            <div class="logo">MulletMafia</div>
+
+            <div class="logo">MULLET MAFIA</div>
+
             <nav>
                 <a href="index.html">Home</a>
                 <a href="barbers.html">Book Appointment</a>
                 <a href="signup.html">Sign Up</a>
             </nav>
+
         </div>
     </div>
 </header>
 
 <main class="container">
-    <div class="form-container">
-        <h2 style="text-align: center; margin-bottom: 2rem;">Login</h2>
-        <div id="message"></div>
-        <form id="loginForm">
-            <div class="form-group">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" required>
+
+    <div class="auth-wrapper">
+
+        <div class="auth-card">
+
+            <h2 class="auth-title">
+                Welcome Back
+            </h2>
+
+            <p class="auth-subtitle">
+                Login to manage your appointments
+            </p>
+
+            <div id="message"></div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter username"
+                            required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            required
+                    >
+                </div>
+
+                <button
+                        type="submit"
+                        class="btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account?
+                <a href="signup.html">
+                    Create Account
+                </a>
             </div>
-            <div class="form-group">
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
-            </div>
-            <div class="form-group">
-                <button type="submit" class="btn" style="width: 100%;">Login</button>
-            </div>
-        </form>
-        <p style="text-align: center; margin-top: 1rem;">
-            Don't have an account? <a href="signup.html">Sign up here</a>
-        </p>
+
+        </div>
+
     </div>
+
 </main>
 
 <script>
     document.getElementById('loginForm').addEventListener('submit', async function(e) {
+
         e.preventDefault();
 
         const username = document.getElementById('username').value;
@@ -52,29 +196,52 @@
         const messageDiv = document.getElementById('message');
 
         try {
+
             const response = await fetch('/api/auth/login', {
+
                 method: 'POST',
+
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ username, password })
+
+                body: JSON.stringify({
+                    username,
+                    password
+                })
+
             });
 
             if (response.ok) {
+
                 const token = await response.text();
+
                 localStorage.setItem('jwtToken', token);
-                messageDiv.innerHTML = '<div class="message success">Login successful! Redirecting...</div>';
+localStorage.setItem('username', username);
+                messageDiv.innerHTML =
+                    '<div class="message success">Login successful! Redirecting...</div>';
+
                 setTimeout(() => {
                     window.location.href = 'index.html';
-                }, 2000);
+                }, 1500);
+
             } else {
+
                 const errorText = await response.text();
-                messageDiv.innerHTML = '<div class="message error">' + errorText + '</div>';
+
+                messageDiv.innerHTML =
+                    '<div class="message error">' +
+                    errorText +
+                    '</div>';
             }
+
         } catch (error) {
-            messageDiv.innerHTML = '<div class="message error">Login failed. Please try again.</div>';
+
+            messageDiv.innerHTML =
+                '<div class="message error">Login failed. Please try again.</div>';
         }
     });
 </script>
+
 </body>
 </html>
